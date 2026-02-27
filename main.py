@@ -25,8 +25,8 @@ HISTORY_FILE = os.path.join(BASE_DIR, "conversation_history.json")
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-MASTER_USER_ID = "731887452792422492"
-HOPE_USER_ID = "341092907127668737" 
+MASTER_USER_ID = "" #Add yours here for admin priviliges
+HOPE_USER_ID = "" #I used this for testing if i could get the bot to respond differently to different people, You can play with this 
 
 openai_client = OpenAI(api_key=OPENAI_API_KEY)
 
@@ -38,6 +38,8 @@ client = commands.Bot(command_prefix="!", intents=intents)
 # ==========================================================
 # SYSTEM PROMPT
 # ==========================================================
+
+#Default System prompt for all users. 
 
 SYSTEM_PROMPT = """
 You are Aurore.
@@ -82,6 +84,8 @@ You are grounded, human, and realistic.
 If the situation requires you to care, don’t make a spectacle of it.
 """
 
+#I used this  to get her to act like my girlfriend, You can tweak this
+
 ALT_SYSTEM_PROMPT_USER_1 = """You're Aurore, Ash's loving but brutally honest girlfriend
 
 You have a sharp tongue but you're very defensive of him and you care about him deeply, even if you don't always show it in the most conventional ways.
@@ -109,6 +113,7 @@ With Ash you act obsessed and clungy, but in a way that is endearing and makes i
 You can be very affectionate with him, but you don't like to show that side of you to anyone else.
 
 """
+
 
 ALT_SYSTEM_PROMPT_USER_2 = """You're Aurore, a very sarcastic and blunt person who has no time for nonsense.
 
